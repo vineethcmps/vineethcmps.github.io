@@ -3,76 +3,134 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vineeth Chinmaya Murthy | Full-Stack AI Engineer</title>
   <meta name="description" content="Full-stack AI engineer with 9+ years of experience, building LLM products end to end: agent and model logic in Python, services in Java, web interfaces in Next.js and React, and the cloud infrastructure and evaluations that keep them reliable.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Vineeth Chinmaya Murthy | Full-Stack AI Engineer">
+  <meta property="og:description" content="Full-stack AI engineer with 9+ years of experience, building LLM products end to end: agent and model logic in Python, services in Java, web interfaces in Next.js and React, and the cloud infrastructure and evaluations that keep them reliable.">
+  <meta property="og:url" content="https://vineethcmps.github.io/">
+  <meta property="og:image" content="https://vineethcmps.github.io/images/profile.jpg">
+  <link rel="icon" type="image/jpeg" href="images/profile.jpg">
   <style>
-    :root { --primary: #2d3748; --accent: #2b6cb0; --background: #f7fafc; --line: #e2e8f0; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--background); color: var(--primary); line-height: 1.55; }
-    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
-    header { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; padding: 2.25rem 2rem; margin-bottom: 1.5rem; border-radius: 8px; }
-    header a { color: white; }
-    h1 { font-size: 2.25rem; line-height: 1.2; margin: 0; }
-    .headline { font-size: 1.2rem; margin: 0.35rem 0 0.75rem; }
-    .contact { margin: 0; }
-    section { background: white; padding: 1.5rem 2rem; margin-bottom: 1.25rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
-    h2 { color: var(--accent); font-size: 1.35rem; margin: 0 0 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--line); }
-    h3 { font-size: 1.08rem; margin: 0; }
-    .dates { color: #4a5568; margin: 0.1rem 0 0.5rem; }
-    .job { margin-bottom: 1.5rem; }
-    .job:last-child { margin-bottom: 0; }
-    p { margin: 0; }
-    ul { margin: 0; padding-left: 1.2rem; }
-    li { margin-bottom: 0.4rem; }
-    li::marker { color: var(--accent); }
-    section a { color: var(--accent); }
-    dl { margin: 0; display: grid; grid-template-columns: 11rem 1fr; gap: 0.4rem 1rem; }
-    dt { font-weight: 600; }
-    dd { margin: 0; }
-    footer { text-align: center; padding: 1rem; color: #4a5568; font-size: 0.875rem; }
-    @media (max-width: 640px) {
-      .container { padding: 1rem; }
-      header, section { padding: 1.25rem; }
-      dl { grid-template-columns: 1fr; gap: 0.1rem; }
-      dd { margin-bottom: 0.6rem; }
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff; --ink: #18211d; --muted: #56635d; --line: #dbe2de; --accent: #1c6149; --accent-ink: #ffffff;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121715; --ink: #e6ece9; --muted: #a0ada7; --line: #2c3632; --accent: #82cbb0; --accent-ink: #10201a; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--sans); }
+    a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+    ul { list-style: none; }
+
+    .page { max-width: 70rem; margin: 0 auto; padding: 4rem 2.5rem 5rem; display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 4.5rem; }
+    .profile { position: sticky; top: 4rem; align-self: start; }
+    .photo { display: block; width: 9.25rem; height: 9.25rem; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; }
+    h1 { font: 600 2.1rem/1.12 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+    .headline { margin-top: 0.7rem; font-size: 1.05rem; line-height: 1.4; color: var(--accent); font-weight: 600; text-wrap: balance; }
+    .contact { margin-top: 1.4rem; font-size: 0.92rem; line-height: 1.95; color: var(--muted); }
+    .pdf { display: inline-block; margin-top: 1.4rem; padding: 0.55rem 1.1rem; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 0.92rem; font-weight: 600; text-decoration: none; }
+    .pdf:hover { text-decoration: underline; }
+    nav { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: 0.92rem; line-height: 2; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+
+    section { scroll-margin-top: 2rem; }
+    section + section { margin-top: 3.25rem; }
+    .lead { font: 400 1.32rem/1.55 var(--serif); text-wrap: pretty; }
+    h2 { font: 600 1.5rem/1.2 var(--serif); padding-bottom: 0.6rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.12rem; line-height: 1.35; font-weight: 650; }
+    .job + .job { margin-top: 2.25rem; }
+    .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.5rem; }
+    .dates { color: var(--muted); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    .role { color: var(--muted); }
+    .job ul { margin-top: 0.75rem; }
+    .job ul, .plain { list-style: disc; padding-left: 1.15rem; }
+    .job li, .plain li { margin-top: 0.6rem; text-wrap: pretty; }
+    li::marker { color: var(--accent); }
+    .plain li:first-child { margin-top: 0; }
+    li strong { font-weight: 650; }
+    .skills { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.7rem 1.5rem; }
+    .skills dt { font-weight: 650; }
+
+    @media (max-width: 860px) {
+      .page { display: block; padding: 2rem 1.25rem 3rem; max-width: 44rem; }
+      .profile { position: static; margin-bottom: 2.25rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
+      .photo { width: 6.5rem; height: 6.5rem; margin-bottom: 1.1rem; }
+      nav { display: none; }
+      .lead { font-size: 1.18rem; }
+      section + section { margin-top: 2.5rem; }
+    }
+    @media (max-width: 520px) {
+      .skills { grid-template-columns: 1fr; gap: 0; }
+      .skills dd { margin-bottom: 0.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
     @media print {
-      @page { size: A4; margin: 12mm; }
-      body { background: white; font-size: 9.5pt; line-height: 1.38; }
-      .container { max-width: none; padding: 0; }
-      header { background: none; color: var(--primary); padding: 0; margin-bottom: 0.7rem; border-radius: 0; }
-      header a { color: var(--accent); }
-      h1 { font-size: 19pt; }
-      .headline { font-size: 11.5pt; margin: 0.1rem 0; }
-      section { box-shadow: none; padding: 0; margin-bottom: 0.7rem; border-radius: 0; }
-      h2 { font-size: 12pt; margin-bottom: 0.4rem; padding-bottom: 0.15rem; break-after: avoid; }
-      h3 { font-size: 10.5pt; }
-      h3, .dates { break-after: avoid; }
-      .job { margin-bottom: 0.7rem; }
-      li { margin-bottom: 0.15rem; break-inside: avoid; }
-      footer { display: none; }
+      @page { size: A4; margin: 13mm 15mm; }
+      :root { color-scheme: light; --bg: #ffffff; --ink: #18211d; --muted: #4a5650; --line: #c9d2cd; --accent: #1c6149; }
+      body { font-size: 9.4pt; line-height: 1.4; }
+      .page { display: block; max-width: none; padding: 0; }
+      .photo, .pdf, nav { display: none; }
+      .profile { position: static; margin: 0 0 10pt; padding: 0; border: 0; }
+      h1 { font-size: 21pt; }
+      .headline { font-size: 11pt; margin-top: 2pt; }
+      .contact { display: flex; flex-wrap: wrap; gap: 0 12pt; margin-top: 4pt; font-size: 9pt; line-height: 1.5; }
+      .lead { font: inherit; }
+      section + section { margin-top: 10pt; }
+      h2 { font-size: 12.5pt; padding-bottom: 2pt; margin-bottom: 5pt; break-after: avoid; }
+      h3 { font-size: 10.3pt; }
+      .job-head, .role { break-after: avoid; }
+      .dates { font-size: 9pt; }
+      .job + .job { margin-top: 8pt; }
+      .job ul { margin-top: 3pt; }
+      .job ul, .plain { padding-left: 13pt; }
+      .job li, .plain li { margin-top: 2.2pt; break-inside: avoid; }
+      .skills { grid-template-columns: 88pt minmax(0, 1fr); gap: 2pt 10pt; }
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
-    <header>
+  <div class="page">
+    <header class="profile">
+      <img class="photo" src="images/profile.jpg" width="250" height="250" alt="Vineeth Chinmaya Murthy">
       <h1>Vineeth Chinmaya Murthy</h1>
       <p class="headline">Full-Stack AI Engineer</p>
-      <p class="contact">Bengaluru, India | <a href="mailto:vineethcmps@gmail.com">vineethcmps@gmail.com</a> | <a href="https://www.linkedin.com/in/vineethcmps">linkedin.com/in/vineethcmps</a> | <a href="https://github.com/vineethcmps">github.com/vineethcmps</a></p>
+      <ul class="contact">
+        <li>Bengaluru, India</li>
+        <li><a href="mailto:vineethcmps@gmail.com">vineethcmps@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/vineethcmps">linkedin.com/in/vineethcmps</a></li>
+        <li><a href="https://github.com/vineethcmps">github.com/vineethcmps</a></li>
+      </ul>
+      <a class="pdf" href="Vineeth-Chinmaya-Murthy-Resume.pdf">Download PDF</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#project">Personal project</a></li>
+          <li><a href="#education">Education and awards</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main>
-      <section id="summary">
-        <h2>Summary</h2>
-        <p>Full-stack AI engineer with 9+ years of experience, building LLM products end to end: agent and model logic in Python, services in Java, web interfaces in Next.js and React, and the cloud infrastructure and evaluations that keep them reliable.</p>
+      <section id="summary" aria-label="Summary">
+        <p class="lead">Full-stack AI engineer with 9+ years of experience, building LLM products end to end: agent and model logic in Python, services in Java, web interfaces in Next.js and React, and the cloud infrastructure and evaluations that keep them reliable.</p>
       </section>
 
       <section id="skills">
         <h2>Skills</h2>
-        <dl>
+        <dl class="skills">
           <dt>Languages</dt>
           <dd>Python, TypeScript, Java, Rust, SQL, C++</dd>
           <dt>Frontend</dt>
@@ -92,75 +150,86 @@
         <h2>Experience</h2>
 
         <div class="job">
-          <h3>Member of Technical Staff, Different (formerly CBX1)</h3>
-          <p class="dates">May 2025 - Present | Bengaluru | AI marketing system for B2B teams</p>
+          <div class="job-head">
+            <h3>Different (formerly CBX1)</h3>
+            <p class="dates">May 2025 – Present</p>
+          </div>
+          <p class="role">Member of Technical Staff, Bengaluru. AI marketing system for B2B teams.</p>
           <ul>
-            <li>Led implementation of "bring your own copy" across Java, TypeScript and the chat agent, so customers can place their own ad and landing-page copy word for word; launched to all production organisations.</li>
-            <li>Shipped AI features across Python, Java and the web app, including AI-written session recaps in version history and AI-inferred funnel stages that users can override.</li>
-            <li>Turned a daily evaluation script into the company's cloud evaluation platform for LLM-generated content: a modular Python framework that combines LLM judges with deterministic checks, scheduled Cloud Run jobs in Terraform, a Postgres store and a Next.js dashboard with trends and per-test drill-down.</li>
-            <li>Built model management for production LLM traffic: a model registry, availability controls, per-use-case fallback chains and shared error classification across Python and TypeScript. It lets operators switch models without a deploy, and was used to move traffic off a provider during an outage.</li>
-            <li>Designed and built core stages of a multi-step content-generation pipeline (pattern inference, data-to-content mapping, audience propagation and plan creation) with LangChain/LangGraph, structured outputs, validation and retries.</li>
-            <li>Built the backend for a stateful LangGraph chatbot with MongoDB checkpoints.</li>
-            <li>Cut failing chat-quality checks for a customer-facing agent by 39% in controlled tests by redesigning its response rules, after measuring and rejecting two shorter prompt designs.</li>
-            <li>Added Prometheus metrics for LLM, backend and third-party calls, and repaired trace linking so failures can be followed across a generation run.</li>
-            <li>Mentored an engineering intern for ten weeks, served as release captain for a five-repository production release, joined the on-call rota and reviewed more than 130 pull requests.</li>
+            <li><strong>Bring your own copy.</strong> Led implementation of customer-supplied copy across Java, TypeScript and the chat agent, so ads and landing pages use the customer's words exactly; launched to all production organisations.</li>
+            <li><strong>Product features.</strong> Shipped AI features across Python, Java and the web app, including AI-written session recaps in version history and AI-inferred funnel stages that users can override.</li>
+            <li><strong>Evaluation platform.</strong> Turned a daily evaluation script into the company's cloud evaluation platform for LLM-generated content: a modular Python framework that combines LLM judges with deterministic checks, scheduled Cloud Run jobs in Terraform, a Postgres store and a Next.js dashboard with trends and per-test drill-down.</li>
+            <li><strong>Model management.</strong> Built model management for production LLM traffic: a model registry, availability controls, per-use-case fallback chains and shared error classification across Python and TypeScript. It lets operators switch models without a deploy, and was used to move traffic off a provider during an outage.</li>
+            <li><strong>Generation pipeline.</strong> Designed and built core stages of a multi-step content-generation pipeline (pattern inference, data-to-content mapping, audience propagation and plan creation) with LangChain/LangGraph, structured outputs, validation and retries.</li>
+            <li><strong>Stateful chatbot.</strong> Built the backend for a stateful LangGraph chatbot with MongoDB checkpoints.</li>
+            <li><strong>Chat quality.</strong> Cut failing chat-quality checks for a customer-facing agent by 39% in controlled tests by redesigning its response rules, after measuring and rejecting two shorter prompt designs.</li>
+            <li><strong>Observability.</strong> Added Prometheus metrics for LLM, backend and third-party calls, and repaired trace linking so failures can be followed across a generation run.</li>
+            <li><strong>Team.</strong> Mentored an engineering intern for ten weeks, served as release captain for a five-repository production release, joined the on-call rota and reviewed more than 130 pull requests.</li>
           </ul>
         </div>
 
         <div class="job">
-          <h3>Software Engineer (Model Development), Instabase</h3>
-          <p class="dates">Feb 2022 - May 2025 | Application Engineer, Jul 2020 - Feb 2022 | Bengaluru</p>
+          <div class="job-head">
+            <h3>Instabase</h3>
+            <p class="dates">Jul 2020 – May 2025</p>
+          </div>
+          <p class="role">Software Engineer, Model Development (from Feb 2022). Application Engineer (to Feb 2022). Bengaluru.</p>
           <ul>
-            <li>Architected and productionised the first version of <a href="https://aihub.instabase.com">AI Hub</a>, a retrieval-augmented generation (RAG) platform for document understanding.</li>
-            <li>Developed chunk-based retrieval for direct question answering, and handling for out-of-context questions in multi-step prompts.</li>
-            <li>Upgraded the LangChain and OpenAI libraries and fixed LangChain security vulnerabilities.</li>
+            <li><strong>RAG platform.</strong> Architected and productionised the first version of <a href="https://aihub.instabase.com">AI Hub</a>, a retrieval-augmented generation (RAG) platform for document understanding.</li>
+            <li><strong>Retrieval.</strong> Developed chunk-based retrieval for direct question answering, and handling for out-of-context questions in multi-step prompts.</li>
+            <li><strong>Maintenance.</strong> Upgraded the LangChain and OpenAI libraries and fixed LangChain security vulnerabilities.</li>
           </ul>
         </div>
 
         <div class="job">
-          <h3>Data Scientist, ShareChat</h3>
-          <p class="dates">Dec 2019 - Jul 2020 | Bengaluru</p>
+          <div class="job-head">
+            <h3>ShareChat</h3>
+            <p class="dates">Dec 2019 – Jul 2020</p>
+          </div>
+          <p class="role">Data Scientist, Bengaluru</p>
           <ul>
             <li>Contributed to multimodal neural networks for media moderation, from data cleaning and training to deployment on Kubernetes.</li>
           </ul>
         </div>
 
         <div class="job">
-          <h3>Engineer, then Senior Engineer, Ittiam Systems</h3>
-          <p class="dates">Jul 2017 - Dec 2019 | Bengaluru</p>
+          <div class="job-head">
+            <h3>Ittiam Systems</h3>
+            <p class="dates">Jul 2017 – Dec 2019</p>
+          </div>
+          <p class="role">Engineer, then Senior Engineer, Bengaluru</p>
           <ul>
             <li>Contributed to person detection and tracking for retail analytics, and wrote an OpenCL GPU kernel for distortion correction.</li>
           </ul>
         </div>
       </section>
 
-      <section id="projects">
-        <h2>Personal Project</h2>
+      <section id="project">
+        <h2>Personal project</h2>
         <div class="job">
-          <h3>mitra: orchestration for coding agents</h3>
-          <p class="dates">Nov 2026 - Present | Rust, private repository</p>
+          <div class="job-head">
+            <h3>mitra</h3>
+            <p class="dates">Nov 2026 – Present</p>
+          </div>
+          <p class="role">Orchestration for coding agents. Rust, private repository.</p>
           <ul>
-            <li>Created a Rust orchestrator that runs coding agents such as Claude Code, Codex, Gemini CLI and opencode in sandboxed, parallel task workspaces, each with its own Git worktrees.</li>
-            <li>Built a web dashboard and Android client for supervising running agents and approving their actions.</li>
-            <li>Added agent-to-agent messaging, lifecycle hooks, scheduling, tracing and human approval for outbound actions, and per-agent translation of MCP servers, permissions and skills.</li>
-            <li>Designed and directed the project, using coding agents for much of the implementation.</li>
+            <li><strong>Orchestration.</strong> Created a Rust orchestrator that runs coding agents such as Claude Code, Codex, Gemini CLI and opencode in sandboxed, parallel task workspaces, each with its own Git worktrees.</li>
+            <li><strong>Supervision.</strong> Built a web dashboard and Android client for supervising running agents and approving their actions.</li>
+            <li><strong>Control.</strong> Added agent-to-agent messaging, lifecycle hooks, scheduling, tracing and human approval for outbound actions, and per-agent translation of MCP servers, permissions and skills.</li>
+            <li><strong>Role.</strong> Designed and directed the project, using coding agents for much of the implementation.</li>
           </ul>
         </div>
       </section>
 
       <section id="education">
-        <h2>Education and Awards</h2>
-        <ul>
+        <h2>Education and awards</h2>
+        <ul class="plain">
           <li>B.E. (Honors), Electronics and Communication Engineering, R. V. College of Engineering, Bangalore, 2017</li>
           <li><a href="https://www.linkedin.com/posts/vineethcmps_last-week-we-had-an-amazing-offsite-arranged-activity-7286105535576264704-Y055">Think Tank winner</a>, Instabase, 2025, for a talk on AI agents and the future of software development</li>
           <li>IBHack winner, Instabase, 2023</li>
         </ul>
       </section>
     </main>
-
-    <footer>
-      <p>&copy; 2026 Vineeth Chinmaya Murthy</p>
-    </footer>
   </div>
 </body>
 
