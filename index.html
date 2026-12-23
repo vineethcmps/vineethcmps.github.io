@@ -14,13 +14,17 @@
     a, h2, .role, li::marker { color: #00665e }
     a { text-underline-offset: 3px; overflow-wrap: anywhere }
     a:hover { color: #953e15 }
-    button {
-      float: right; font: inherit; font-size: .88em; padding: 7px 14px;
-      color: white; background: #203348; border: none; border-radius: 5px; cursor: pointer;
+    .profile { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap }
+    .portrait { width: 96px; height: 96px; border-radius: 50%; overflow: hidden }
+    .portrait img { width: 170%; height: auto; transform: translate(-22%, -25%) }
+    .download {
+      margin-left: auto; padding: 11px 18px; border-radius: 6px; background: #00665e;
+      color: white; font-size: .92em; font-weight: 600; text-decoration: none;
     }
+    .download:hover { background: #203348; color: white }
     h1, h2, h3, p, ul { margin: 0 }
     h1 { font: 500 clamp(36px, 5vw, 54px)/1.08 Georgia, serif; letter-spacing: -.035em; text-wrap: balance }
-    .role { font-weight: 650; margin-bottom: .8em }
+    .role { font-weight: 650; letter-spacing: .03em }
     address { display: flex; flex-wrap: wrap; gap: .45em 1.25em; margin: 1em 0; font: inherit; font-size: .88em }
     .intro { font-size: 1.14em; max-width: 66ch }
     h2 {
@@ -36,14 +40,16 @@
     @media screen and (max-width: 640px) {
       main { margin: 0 }
       h3, address { flex-direction: column }
-      button { float: none; margin-bottom: 1em }
+      .download { margin: 0; width: 100%; text-align: center }
+      .portrait { width: 76px; height: 76px }
       .intro { font-size: 1em }
     }
     @page { size: A4; margin: 14mm 16mm }
     @media print {
       body { background: white; color: #142334; font: 10.5pt/1.32 Arial, sans-serif }
       main { margin: 0; padding: 0; border: none; box-shadow: none; max-width: none }
-      button { display: none }
+      .download, .portrait { display: none }
+      .profile { margin: 0 }
       h1 { font-size: 26pt }
       .role { margin-bottom: .25em }
       address { margin: .55em 0 }
@@ -59,16 +65,18 @@
 <body>
   <main>
     <header>
-      <button type="button" onclick="window.print()">Print / Save PDF</button>
-      <p class="role">AI Engineer</p>
+      <div class="profile">
+        <div class="portrait"><img src="portrait.jpg" width="460" height="460" alt="Vineeth Chinmaya Murthy"></div>
+        <p class="role">AI Engineer</p>
+        <a class="download" href="Vineeth-Chinmaya-Murthy.pdf" download>Download résumé (PDF)</a>
+      </div>
       <h1>Vineeth Chinmaya Murthy</h1>
       <address>
         Bengaluru, India
         <a href="mailto:vineethcmps@gmail.com">vineethcmps@gmail.com</a>
         <a href="https://www.linkedin.com/in/vineethcmps">linkedin.com/in/vineethcmps</a>
-        <a href="https://github.com/vineethcmps">github.com/vineethcmps</a>
       </address>
-      <p class="intro" id="summary">I build AI tools for B2B marketing teams and the systems that measure how well they work. My nine years in engineering span computer vision, document retrieval and production LLM agents.</p>
+      <p class="intro" id="summary">AI engineer with experience building conversational AI for personalized marketing and document Q&amp;A. Works across agents, evaluation and customer controls that keep generated content accurate and preserve customer wording across channels.</p>
     </header>
     <section id="experience">
       <h2>Experience</h2>
@@ -76,35 +84,40 @@
         <h3>Different (formerly CBX1) <span>May 2025 – Present</span></h3>
         <p>Member of Technical Staff</p>
         <ul id="recent">
-          <li>Built core stages of a LangGraph pipeline that turns audience data into content plans, with structured outputs, validation and retries.</li>
-          <li>Built a model registry and fallback rules across Python and TypeScript. Operators used them to shift traffic away from a failing provider without a deployment.</li>
-          <li>Turned a daily script into a cloud evaluation platform with Python graders, scheduled Cloud Run jobs, PostgreSQL and a Next.js dashboard for investigating failures.</li>
-          <li>Benchmarked three models on 107 editing scenarios. The recommended model raised the offline pass rate by 28 percentage points and cut average latency by 70%.</li>
-          <li>Led the rollout of customer-supplied copy across Java, TypeScript and the chat agent so ads and landing pages preserve the customer’s exact wording.</li>
+          <li>Architected an end-to-end marketing system that personalizes content by propagating account, persona and industry context through the content hierarchy.</li>
+          <li>Led the rollout of copy controls that preserve customer wording across chat, ads and landing pages.</li>
+          <li>Guided model selection for content editing through offline benchmarks, identifying a model that improved editing quality and reduced response time.</li>
+          <li>Built an internal software factory that enabled engineering teams to use AI agents across the software development lifecycle through a provider-agnostic AI harness.</li>
+          <li>Evaluated agents end to end in simulated chat rollouts, using an LLM as a judge and decision models such as Jev to score conversations. Used that feedback to improve chat quality iteratively through hill climbing.</li>
         </ul>
       </article>
       <article>
         <h3>Instabase <span>Jul 2020 – May 2025</span></h3>
-        <p>Software Engineer, Model Development from Feb 2022 · Previously Application Engineer</p>
+        <p>Software Engineer, Model Development (from Feb 2022) · Previously Application Engineer</p>
         <ul>
-          <li>Designed and shipped the first version of <a href="https://aihub.instabase.com">AI Hub</a>, a document understanding platform built on retrieval-augmented generation (RAG).</li>
-          <li>Built chunk-based retrieval for question answering and handled questions outside the document context. Reduced Weaviate calls when mapping chunks back to pages.</li>
+          <li>Trained language models end to end for document understanding and built a platform for generative AI agents.</li>
+          <li>Designed and launched <a href="https://aihub.instabase.com">AI Hub</a>. Enabled document Q&amp;A with retrieval-augmented generation (RAG) and linked retrieved passages to source pages.</li>
         </ul>
       </article>
       <article>
         <h3>ShareChat <span>Dec 2019 – Jul 2020</span></h3>
         <p>Data Scientist</p>
-        <p>Worked on multimodal media moderation from data cleaning and training through Kubernetes deployment.</p>
+        <ul>
+          <li>Combined NLP and computer vision for media moderation, from data preparation and model training through production deployment.</li>
+        </ul>
       </article>
       <article>
         <h3>Ittiam Systems <span>Jul 2017 – Dec 2019</span></h3>
         <p>Engineer, then Senior Engineer</p>
-        <p>Worked on person detection and tracking for retail analytics and wrote an OpenCL GPU kernel for distortion correction.</p>
+        <ul>
+          <li>Developed computer vision systems to detect and track people for retail analytics. Enabled GPU-based image distortion correction.</li>
+          <li>Developed a job queue framework for a computer vision pipeline spanning camera capture, disparity estimation using optical flow, object detection, recognition and tracking.</li>
+        </ul>
       </article>
     </section>
     <section id="skills">
       <h2>Technical skills</h2>
-      <p>Python, TypeScript, Java, Rust, SQL, C++ · LangGraph, LangChain, Langfuse, Temporal, React, Next.js, PostgreSQL, MongoDB, Cloud Run, Terraform, Prometheus</p>
+      <p>Python, TypeScript, Java, Rust, SQL, C++, Temporal, React, Next.js, PostgreSQL, MongoDB, Cloud Run, Terraform, Prometheus · LangGraph, LangChain, Mastra, Langfuse (observability)</p>
     </section>
     <section id="education">
       <h2>Education and awards</h2>
